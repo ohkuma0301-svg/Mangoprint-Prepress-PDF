@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mangoprint Prepress PDF</title>
+    <title>Mangoprint Prepress PDF（日本語版）</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="titlebar" data-tauri-drag-region>
       <span class="titlebar__title" data-tauri-drag-region>
         <img class="titlebar__logo" src="assets/logo.svg" alt="" /><span class="titlebar__title-mango">Mango</span><span class="titlebar__title-print">print</span>
-        Prepress PDF <span class="titlebar__version">v1.3.1</span>
+        Prepress PDF <span class="titlebar__version">v1.3.1 日本語版</span>
       </span>
       <div class="titlebar__controls">
-        <button type="button" id="winMin" title="Minimize">
+        <button type="button" id="winMin" title="最小化">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg>
         </button>
-        <button type="button" id="winMax" title="Maximize">
+        <button type="button" id="winMax" title="最大化">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>
         </button>
-        <button type="button" id="winClose" class="titlebar__close" title="Close">
+        <button type="button" id="winClose" class="titlebar__close" title="閉じる">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
         </button>
       </div>
@@ -28,23 +28,23 @@
     <header id="toolbar">
       <div class="toolbar__left">
         <div id="videoLink" class="video-link hidden">
-          <a id="videoLinkCta" class="video-link__cta" href="#" title="Watch the tutorial video on YouTube">▶ New user? Watch this first!</a>
-          <button type="button" id="videoLinkClose" class="video-link__close" title="Dismiss">×</button>
+          <a id="videoLinkCta" class="video-link__cta" href="#" title="YouTube でチュートリアル動画を見る（英語）">▶ 初めての方はこちら（動画）</a>
+          <button type="button" id="videoLinkClose" class="video-link__close" title="閉じる">×</button>
         </div>
-        <button id="openBtn" type="button" title="Open a PDF in a new tab (Ctrl+O)">Open PDF…</button>
-        <button id="exportBtn" class="btn-primary" disabled title="Save a copy of the PDF with your edits (Ctrl+S)">Save PDF as…</button>
-        <button id="printBtn" type="button" disabled title="Print the PDF, with your edits (Ctrl+P)" aria-label="Print">
+        <button id="openBtn" type="button" title="新しいタブで PDF を開く (Ctrl+O)">PDFを開く…</button>
+        <button id="exportBtn" class="btn-primary" disabled title="編集内容を反映した PDF を別名で保存 (Ctrl+S)">別名で保存…</button>
+        <button id="printBtn" type="button" disabled title="編集内容を反映して印刷 (Ctrl+P)" aria-label="印刷">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px"><path d="M6 9V2h12v7" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect width="12" height="8" x="6" y="14" /></svg>
         </button>
-        <select id="unitsSel" class="units-sel" title="Units for the rulers, guides, page boxes and imposition" aria-label="Units">
+        <select id="unitsSel" class="units-sel" title="定規・ガイド・ページボックス・面付けの単位" aria-label="単位">
           <option value="mm">mm</option>
           <option value="cm">cm</option>
-          <option value="in">inches</option>
+          <option value="in">インチ</option>
         </select>
-        <button id="rotateLeftBtn" class="rotate-btn" type="button" disabled title="Rotate anticlockwise: this page, or the pages selected in the Pages panel" aria-label="Rotate anticlockwise">
+        <button id="rotateLeftBtn" class="rotate-btn" type="button" disabled title="左に90°回転（現在のページ、またはページパネルで選択中のページ）" aria-label="左回転">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
         </button>
-        <button id="rotateRightBtn" class="rotate-btn" type="button" disabled title="Rotate clockwise: this page, or the pages selected in the Pages panel" aria-label="Rotate clockwise">
+        <button id="rotateRightBtn" class="rotate-btn" type="button" disabled title="右に90°回転（現在のページ、またはページパネルで選択中のページ）" aria-label="右回転">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg>
         </button>
       </div>
@@ -53,417 +53,390 @@
         <span id="pageLabel" class="muted">–</span>
         <button id="nextPage" disabled>›</button>
         <div class="zoom-controls">
-          <button id="zoomOut" disabled title="Zoom out (Ctrl −)">−</button>
+          <button id="zoomOut" disabled title="縮小 (Ctrl −)">−</button>
           <span id="zoomLabel" class="muted">–</span>
-          <button id="zoomIn" disabled title="Zoom in (Ctrl +)">+</button>
-          <button id="zoomFit" disabled title="Fit page to window (Ctrl 0)">Fit</button>
-          <button id="zoomActual" disabled title="Actual size (Ctrl 1)">1:1</button>
+          <button id="zoomIn" disabled title="拡大 (Ctrl +)">+</button>
+          <button id="zoomFit" disabled title="ウィンドウに合わせる (Ctrl 0)">全体</button>
+          <button id="zoomActual" disabled title="原寸表示 (Ctrl 1)">1:1</button>
         </div>
-        <button id="zoomToolBtn" disabled title="Zoom area (Z): drag a box to zoom into it; click to zoom in, Alt-click to zoom out. Esc or Z to finish">
+        <button id="zoomToolBtn" disabled title="範囲ズーム (Z): ドラッグした範囲を拡大。クリックで拡大、Alt+クリックで縮小。Esc または Z で終了">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="M11 8v6" /><path d="M8 11h6" /></svg>
-          <span class="tool-label">Zoom area</span>
+          <span class="tool-label">範囲ズーム</span>
         </button>
-        <button id="textModeBtn" class="active" disabled title="Select text (the default when no tool is on): hover over live text to highlight and copy it. Click here to put any other tool away. Outlined text can&apos;t be selected">
+        <button id="textModeBtn" class="active" disabled title="テキスト選択（標準モード）: アウトライン前の文字を選択・コピーできます。他ツールを解除するときもクリック">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" /><path d="M7 22h1a4 4 0 0 0 4-4v-1" /><path d="M7 2h1a4 4 0 0 1 4 4v1" /></svg>
-          <span class="tool-label">Select text</span>
+          <span class="tool-label">文字選択</span>
         </button>
-        <button id="selectToolBtn" disabled title="Select (V): click a shape, text or image to select it, Shift-click or Ctrl-click to add or remove more, drag to move. Drag on an empty spot (or Ctrl-drag anywhere) to select with a box. Delete removes the selection, arrow keys nudge it. Esc or V to finish">
+        <button id="selectToolBtn" disabled title="オブジェクト選択 (V): 図形・文字・画像をクリックして選択。Shift/Ctrl+クリックで複数選択、ドラッグで移動、Delete で削除、矢印キーで微調整。Esc または V で終了">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><path d="m4 4 7.07 17 2.51-7.39L21 11.07z" /></svg>
-          <span class="tool-label">Select</span>
+          <span class="tool-label">選択</span>
         </button>
-        <button id="mergeToolBtn" disabled title="Mail merge (M): drag a box where the merge should go, then choose a CSV or Excel file in the Mail Merge panel. Esc or M to finish">
+        <button id="mergeToolBtn" disabled title="差し込み印刷 (M): 差し込み枠をドラッグで作成し、CSV または Excel ファイルを選択します。Esc または M で終了">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><rect width="18" height="14" x="3" y="5" rx="2" /><path d="M7 15V9l2.5 3L12 9v6" /><path d="M15 12h3" /></svg>
-          <span class="tool-label">Mail merge</span>
+          <span class="tool-label">差し込み</span>
         </button>
-        <button id="imposeBtn" type="button" disabled title="Impose: lay the pages out on press sheets with crop marks" aria-label="Impose">
+        <button id="imposeBtn" type="button" disabled title="面付け: トンボ付きで印刷用紙へページを面付けします" aria-label="面付け">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px"><rect x="3" y="3" width="7" height="5" /><rect x="14" y="3" width="7" height="5" /><rect x="3" y="10" width="7" height="5" /><rect x="14" y="10" width="7" height="5" /><rect x="3" y="17" width="7" height="4" /><rect x="14" y="17" width="7" height="4" /></svg>
-          <span class="impose-label">Impose</span>
+          <span class="impose-label">面付け</span>
         </button>
       </div>
       <div class="toolbar__right">
 
-        <button id="aboutLink" type="button" title="About Mangoprint Prepress PDF">About</button>
-        <span class="dpi-label" title="Effective resolution of the placed raster images on this page. Vector art and text have no DPI and aren't counted.">
-          Raster DPI of PDF
+        <button id="aboutLink" type="button" title="Mangoprint Prepress PDF について">情報</button>
+        <span class="dpi-label" title="このページに配置されているラスター画像の実効解像度。ベクター図形や文字は対象外です。">
+          画像解像度
           <span id="rasterDpi" class="dpi-value">–</span>
         </span>
       </div>
     </header>
 
-    <nav id="tabBar" class="tabbar hidden" aria-label="Open PDFs"></nav>
+    <nav id="tabBar" class="tabbar hidden" aria-label="開いているPDF"></nav>
 
     <div id="gsWarning" class="banner hidden"></div>
 
     <main>
       <div id="progress" class="progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100">
-        <div id="progressLabel" class="progress__label">Loading…</div>
+        <div id="progressLabel" class="progress__label">読み込み中…</div>
         <div class="progress__track"><div id="progressFill" class="progress__fill"></div></div>
       </div>
-      <aside id="thumbs" class="thumbs hidden" aria-label="Pages" tabindex="-1">
+      <aside id="thumbs" class="thumbs hidden" aria-label="ページ一覧" tabindex="-1">
         <div class="thumbs__bar">
-          <span class="thumbs__title">Pages</span>
+          <span class="thumbs__title">ページ</span>
           <div id="insertMenu" class="insert-menu hidden" role="menu">
-            <button type="button" id="insertAboveBtn" role="menuitem">Insert above page 1</button>
-            <button type="button" id="insertBelowBtn" role="menuitem">Insert below page 1</button>
+            <button type="button" id="insertAboveBtn" role="menuitem">ページ 1 の前に挿入</button>
+            <button type="button" id="insertBelowBtn" role="menuitem">ページ 1 の後に挿入</button>
           </div>
-          <button type="button" id="insertPagesBtn" class="thumbs__btn thumbs__btn--add" title="Insert every page of other PDFs above or below the selected page (or drag PDFs onto this panel)">
+          <button type="button" id="insertPagesBtn" class="thumbs__btn thumbs__btn--add" title="別の PDF の全ページを選択ページの前後に挿入（このパネルへドラッグ＆ドロップも可）">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
           </button>
-          <button type="button" id="deletePageBtn" class="thumbs__btn thumbs__btn--del" title="Delete this page (Delete key after clicking in this panel)">
+          <button type="button" id="deletePageBtn" class="thumbs__btn thumbs__btn--del" title="このページを削除（このパネルを選択して Delete キーでも削除可）">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           </button>
         </div>
         <div id="thumbList" class="thumbs__list"></div>
       </aside>
-      <div id="thumbsResizer" class="thumbs-resizer hidden" title="Drag to make the Pages panel wider or narrower"></div>
+      <div id="thumbsResizer" class="thumbs-resizer hidden" title="ドラッグしてページパネルの幅を変更"></div>
       <section id="viewport">
         <div id="emptyState">
-          <button id="emptyOpenBtn" class="btn-primary">Open PDF…</button>
-          <p class="hint">Choose a print-ready PDF to check, or drag one onto this window</p>
+          <button id="emptyOpenBtn" class="btn-primary">PDFを開く…</button>
+          <p class="hint">検査する印刷用 PDF を選択するか、このウィンドウへドラッグ＆ドロップしてください</p>
         </div>
         <div id="imgWrap" class="empty">
           <div id="vectorLayer"></div>
           <img id="preview" class="hidden" alt="" />
           <div id="textLayer" class="textLayer"></div>
           <svg id="boxOverlay" preserveAspectRatio="none"></svg>
-          <div id="loadingOverlay" class="hidden">Rendering…</div>
+          <div id="loadingOverlay" class="hidden">描画中…</div>
         </div>
       </section>
       <!-- Rulers along the page view; drag from them to add guides. -->
-      <canvas id="rulerTop" class="ruler hidden" title="Drag down onto the page to add a guide"></canvas>
-      <canvas id="rulerLeft" class="ruler hidden" title="Drag across onto the page to add a guide"></canvas>
-      <button id="rulerCorner" type="button" class="ruler-corner hidden" title="Clear all guides">×</button>
+      <canvas id="rulerTop" class="ruler hidden" title="下にドラッグして水平ガイドを追加"></canvas>
+      <canvas id="rulerLeft" class="ruler hidden" title="右にドラッグして垂直ガイドを追加"></canvas>
+      <button id="rulerCorner" type="button" class="ruler-corner hidden" title="すべてのガイドを消去">×</button>
       <div id="guideLabel" class="guide-label hidden"></div>
-      <!-- Mail merge options, floating over the page while the tool is on
-           (like a text tool's options bar). -->
-      <div id="mergeBar" class="merge-bar hidden" role="toolbar" aria-label="Mail merge">
-        <div id="mergeHandle" class="merge-bar__row merge-bar__handle" title="Drag to move this panel">
+      <!-- Mail merge options, floating over the page while the tool is on -->
+      <div id="mergeBar" class="merge-bar hidden" role="toolbar" aria-label="差し込み印刷">
+        <div id="mergeHandle" class="merge-bar__row merge-bar__handle" title="ドラッグしてパネルを移動">
           <span class="merge-bar__title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><path d="M18 11V6a2 2 0 0 0-4 0" /><path d="M14 10V4a2 2 0 0 0-4 0v2" /><path d="M10 10.5V6a2 2 0 0 0-4 0v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>
-            Mail merge
+            差し込み印刷
           </span>
-          <button id="mergeCloseBtn" type="button" class="merge-bar__close" title="Close mail merge (Esc or M)">×</button>
+          <button id="mergeCloseBtn" type="button" class="merge-bar__close" title="差し込み印刷を閉じる (Esc または M)">×</button>
         </div>
         <div class="merge-bar__row">
-          <button id="mergeCsvBtn" type="button" title="A CSV file or an Excel spreadsheet">Choose CSV or Excel…</button>
-          <label class="merge-bar__check" title="Leave out the first row, e.g. column headings such as Name"><input type="checkbox" id="mergeHeader" /> Skip first row</label>
+          <button id="mergeCsvBtn" type="button" title="CSV または Excel ファイルを選択">CSV / Excel を選択…</button>
+          <label class="merge-bar__check" title="1行目（見出し行）をスキップ"><input type="checkbox" id="mergeHeader" /> 1行目を除外</label>
         </div>
         <div id="mergeSheetRow" class="merge-bar__row hidden">
-          <label class="merge-bar__field" title="Which sheet of the spreadsheet to merge">Sheet
+          <label class="merge-bar__field" title="使用するシート">シート
             <select id="mergeSheet"></select>
           </label>
         </div>
         <span id="mergeCsvInfo" class="merge-bar__info"></span>
         <div class="merge-bar__row">
           <div id="mergeFields" class="merge-bar__fields"></div>
-          <button id="mergeAddBtn" type="button" class="merge-bar__add" title="Add another box, for another column of the CSV">+</button>
+          <button id="mergeAddBtn" type="button" class="merge-bar__add" title="別列用の差し込み枠を追加">+</button>
         </div>
-        <div id="mergeEmptyWrap"><span id="mergeEmpty" class="merge-bar__hint">Drag a box where the merge should go.</span></div>
+        <div id="mergeEmptyWrap"><span id="mergeEmpty" class="merge-bar__hint">ページ上をドラッグして差し込み枠を作成してください。</span></div>
         <div id="mergeOptions" class="merge-bar__opts">
           <div class="merge-bar__row">
-            <label id="mergeColumnField" class="merge-bar__field" title="Which column goes in this box">Column
+            <label id="mergeColumnField" class="merge-bar__field" title="この枠に差し込む列">列
               <select id="mergeColumn"></select>
             </label>
-            <label class="merge-bar__field" title="Show the value as text, or as a barcode that fits the box">Data type:
+            <label class="merge-bar__field" title="テキストまたはバーコードとして出力">種類:
               <select id="mergeKind">
-                <option value="text" selected>Text</option>
-                <option value="vcard" title="Saves a contact (name, job title, phone, address, email, website) when scanned">QR code (contact card)</option>
-                <option value="qr" title="Holds exactly what is in one column, e.g. a web link">QR code (one column)</option>
+                <option value="text" selected>テキスト</option>
+                <option value="vcard" title="連絡先（氏名・会社・電話・住所・メール・URL）を格納する QR コード">QRコード（連絡先）</option>
+                <option value="qr" title="1列の値をそのまま QR コード化（URL 等）">QRコード（1列）</option>
                 <option value="datamatrix">Data Matrix</option>
-                <option value="gs1datamatrix" title="For GS1 codes written like (01)05012345678900(10)ABC123">GS1 Data Matrix</option>
+                <option value="gs1datamatrix" title="(01)05012345678900(10)ABC123 形式の GS1 コード">GS1 Data Matrix</option>
               </select>
             </label>
           </div>
-          <!-- Contact card: which column fills each part of the card. -->
-          <div id="mergeVcard" class="merge-bar__vcard hidden" title="Which column goes in each part of the contact card">
-            <label>Name <select data-vcard="name"></select></label>
-            <label>Company <select data-vcard="org"></select></label>
-            <label>Job title <select data-vcard="title"></select></label>
-            <label>Phone <select data-vcard="phone"></select></label>
-            <label>Mobile <select data-vcard="mobile"></select></label>
-            <label>Email <select data-vcard="email"></select></label>
-            <label>Website <select data-vcard="web"></select></label>
-            <label>Address <select data-vcard="address"></select></label>
+          <!-- Contact card -->
+          <div id="mergeVcard" class="merge-bar__vcard hidden" title="連絡先カードの各項目に割り当てる列">
+            <label>氏名 <select data-vcard="name"></select></label>
+            <label>会社名 <select data-vcard="org"></select></label>
+            <label>役職 <select data-vcard="title"></select></label>
+            <label>電話 <select data-vcard="phone"></select></label>
+            <label>携帯 <select data-vcard="mobile"></select></label>
+            <label>メール <select data-vcard="email"></select></label>
+            <label>Web <select data-vcard="web"></select></label>
+            <label>住所 <select data-vcard="address"></select></label>
           </div>
           <div class="merge-bar__row merge-text-only">
-            <select id="mergeFont" title="Font">
-              <optgroup label="Built in">
-                <option value="sans" title="Like Helvetica">Sans</option>
-                <option value="sans-bold" title="Like Helvetica Bold">Sans Bold</option>
-                <option value="serif" title="Like Times">Serif</option>
-                <option value="mono" title="Like Courier">Mono</option>
+            <select id="mergeFont" title="フォント">
+              <optgroup label="内蔵フォント">
+                <option value="sans" title="Helvetica 系">ゴシック (Sans)</option>
+                <option value="sans-bold" title="Helvetica Bold 系">太ゴシック (Sans Bold)</option>
+                <option value="serif" title="Times 系">明朝 (Serif)</option>
+                <option value="mono" title="Courier 系">等幅 (Mono)</option>
               </optgroup>
             </select>
-            <label class="merge-bar__field" title="Size in points">
+            <label class="merge-bar__field" title="ポイントサイズ">
               <input type="number" id="mergeSize" min="1" max="500" step="0.5" value="12" /> pt
             </label>
-            <select id="mergeAlign" title="Position across the box">
-              <option value="left" selected>Left</option>
-              <option value="centre">Centre</option>
-              <option value="right">Right</option>
+            <select id="mergeAlign" title="横方向の配置">
+              <option value="left" selected>左揃え</option>
+              <option value="centre">中央揃え</option>
+              <option value="right">右揃え</option>
             </select>
-            <select id="mergeValign" title="Position down the box">
-              <option value="top">Top</option>
-              <option value="middle" selected>Middle</option>
-              <option value="bottom">Bottom</option>
+            <select id="mergeValign" title="縦方向の配置">
+              <option value="top">上揃え</option>
+              <option value="middle" selected>上下中央</option>
+              <option value="bottom">下揃え</option>
             </select>
           </div>
           <div class="merge-bar__row">
-            <span class="merge-bar__colour" title="Colour (CMYK %)">
-              <button type="button" id="mergeDropper" class="merge-bar__dropper" title="Pick a colour from the page: click this, then click something on the page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9" /><path d="M3 21v-3l9-9" /><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" /></svg></button><span class="swatch" id="mergeSwatch"></span>
+            <span class="merge-bar__colour" title="色 (CMYK %)">
+              <button type="button" id="mergeDropper" class="merge-bar__dropper" title="スポイト: クリック後、ページ上の色をクリックして取得"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9" /><path d="M3 21v-3l9-9" /><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" /></svg></button><span class="swatch" id="mergeSwatch"></span>
               <span class="rc-cmyk merge-bar__cmyk" data-for="merge"></span>
             </span>
           </div>
           <div class="merge-bar__row">
-            <label class="merge-bar__check merge-text-only" title="Make text that's too wide for the box smaller so it fits"><input type="checkbox" id="mergeShrink" checked /> Shrink to fit</label>
-            <label class="merge-bar__check"><input type="checkbox" id="mergeOverprint" /> Overprint</label>
+            <label class="merge-bar__check merge-text-only" title="枠からはみ出す文字を自動で縮小して収める"><input type="checkbox" id="mergeShrink" checked /> 枠に合わせて縮小</label>
+            <label class="merge-bar__check"><input type="checkbox" id="mergeOverprint" /> オーバープリント</label>
           </div>
           <div class="merge-bar__row">
             <span class="merge-bar__spacer"></span>
-            <button id="mergeClearBtn" type="button">Clear boxes</button>
-            <button id="mergeRunBtn" type="button" class="btn-primary">Create pages</button>
+            <button id="mergeClearBtn" type="button">枠を消去</button>
+            <button id="mergeRunBtn" type="button" class="btn-primary">ページ生成</button>
           </div>
         </div>
         <p id="mergeResult" class="rc-result"></p>
       </div>
 
       <aside id="sidebar">
-        <label class="toggle-row hide-info-row" title="Hide every panel's explanation text">
+        <label class="toggle-row hide-info-row" title="各パネルの説明文をすべて非表示にします">
           <input type="checkbox" id="hideInfo" />
-          Hide info
+          説明文を隠す
         </label>
         <div class="panel">
           <div class="panel-header">
-            <h2>Colour Profiles</h2>
+            <h2>カラープロファイル</h2>
           </div>
-          <ul id="iccList" class="font-list"><li class="hint">Open a PDF to see its colour profiles.</li></ul>
+          <ul id="iccList" class="font-list"><li class="hint">PDF を開くとカラープロファイルが表示されます。</li></ul>
           <div class="proof-row">
-            <label title="Preview the page as it would print with this CMYK press profile (soft proof)"><input type="checkbox" id="proofToggle" /> Preview with</label>
-            <select id="proofProfile" title="The CMYK press profile the preview uses"></select>
-            <button type="button" id="proofAddBtn" class="link-btn proof-add" title="Preview with an .icc press profile from your computer">Add your own profile…</button>
-            <label class="proof-paper" title="Show the paper's own colour (absolute colorimetric) instead of pure white"><input type="checkbox" id="proofPaper" /> Show paper colour</label>
+            <label title="選択した CMYK 印刷プロファイルでソフトプルーフ（色校正）表示します"><input type="checkbox" id="proofToggle" /> プロファイルでプレビュー</label>
+            <select id="proofProfile" title="プレビューに使用する CMYK 印刷プロファイル"></select>
+            <button type="button" id="proofAddBtn" class="link-btn proof-add" title="PC 内の .icc プロファイルを追加">プロファイルを追加…</button>
+            <label class="proof-paper" title="純白ではなく用紙自体の地色（絶対的な色域を維持）を表示"><input type="checkbox" id="proofPaper" /> 紙白をシミュレート</label>
           </div>
           <div class="intent-row">
-            <label title="The press and paper the PDF is made for, saved in the file">Output intent <select id="intentSelect"></select></label>
-            <button type="button" id="intentApplyBtn" disabled title="Save this as the PDF's output intent. Changing from another output intent converts the colours (Ctrl+Z undoes it)">Apply</button>
-            <button type="button" id="intentAddBtn" class="link-btn proof-add" title="Use an .icc press profile from your computer as the output intent">Add your own profile…</button>
+            <label title="PDF に保存される出力インテント（印刷条件）">出力インテント <select id="intentSelect"></select></label>
+            <button type="button" id="intentApplyBtn" disabled title="このプロファイルを出力インテントとして適用（別のインテントから変更すると色変換されます。Ctrl+Z で元に戻せます）">適用</button>
+            <button type="button" id="intentAddBtn" class="link-btn proof-add" title="PC 内の .icc プロファイルを出力インテントに追加">プロファイルを追加…</button>
           </div>
           <p id="intentResult" class="rc-result"></p>
           <p class="hint">
-            The ICC profiles embedded in the PDF. The output intent is the press
-            condition the file was made for (e.g. Coated FOGRA39 for PDF/X).
-            Other profiles describe the colours of images and artwork. Colours
-            with no profile are plain CMYK, RGB or grey. Tick Preview with to
-            preview the page as it would print with the chosen CMYK profile.
+            PDF に埋め込まれている ICC プロファイル一覧です。出力インテントは印刷条件（例: Coated FOGRA39 や Japan Color）を表します。「プロファイルでプレビュー」をオンにすると印刷時の色味を確認できます。
           </p>
         </div>
 
         <div class="panel">
-          <h2>Overprint Preview</h2>
+          <h2>オーバープリントプレビュー</h2>
           <label class="toggle-row">
             <input type="checkbox" id="overprintToggle" />
-            Simulate overprinting
+            オーバープリント（ノセ）をシミュレート
           </label>
           <div class="ink-limit">
-            <label title="Show in bright green everywhere the inks add up to more than this"><input type="checkbox" id="inkLimitOn" /> Highlight ink over</label>
-            <input type="number" id="inkLimit" min="100" max="400" step="5" value="280" title="Total ink limit, %" /> %
+            <label title="合計インキ量がこの値を超える箇所を明るい緑色で強調表示"><input type="checkbox" id="inkLimitOn" /> 総インキ量警告</label>
+            <input type="number" id="inkLimit" min="100" max="400" step="5" value="280" title="総インキ量の上限 (%)" /> % 超
           </div>
           <p id="inkLimitInfo" class="ink-limit__info"></p>
           <p class="hint">
-            Off: the page is drawn exactly as the PDF describes it — vectors
-            and text as vectors (sharp at any zoom), images at their own
-            pixels. On: shows what an overprint-aware press will produce;
-            ink mixing has to be calculated per pixel, so this view (and
-            Separations) is drawn at screen resolution.
+            オフ: PDF のベクター・文字をそのままベクター描画します（拡大しても鮮明）。オン: 印刷機でのノセ（混色）をピクセル単位で再現して表示します。
           </p>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h2>Separations</h2>
+            <h2>分版（版別表示）</h2>
             <div class="panel-actions">
-              <button id="selectAllSep" class="link-btn">All</button>
-              <button id="selectNoneSep" class="link-btn">None</button>
+              <button id="selectAllSep" class="link-btn">全選択</button>
+              <button id="selectNoneSep" class="link-btn">全解除</button>
             </div>
           </div>
-          <ul id="separationsList"><li class="hint">Open a PDF to see its separations.</li></ul>
+          <ul id="separationsList"><li class="hint">PDF を開くと分版一覧が表示されます。</li></ul>
           <p class="hint">
-            Hover over the page to read the ink at the cursor. Untick plates to inspect
-            trapping — e.g. whether black text overprints (colours still
-            underneath) or knocks out (a white gap in the other plates).
+            ページ上にカーソルを乗せると各版の網%を読み取れます。版のチェックを外して、墨文字がノセになっているか白抜き（ノックアウト）になっているか確認できます。
           </p>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h2>Fonts</h2>
+            <h2>フォント</h2>
             <span id="fontSummary" class="muted"></span>
           </div>
-          <ul id="fontList" class="font-list"><li class="hint">Open a PDF to see its fonts.</li></ul>
+          <ul id="fontList" class="font-list"><li class="hint">PDF を開くとフォント一覧が表示されます。</li></ul>
           <p class="hint">
-            Every font should be embedded for print. A font that isn't gets
-            swapped for another on the printer, so text can change or reflow.
-            Converting text to outlines removes the need for fonts.
+            印刷用 PDF はすべてのフォントを埋め込むか、アウトライン化する必要があります。未埋め込みフォントは印刷機側で別フォントに置き換わり、文字化けや組版崩れの原因になります。
           </p>
         </div>
 
         <div class="panel" id="recolourPanel">
-          <h2>Recolour</h2>
+          <h2>色変更（リカラー）</h2>
           <p id="recolourEmpty" class="hint">
-            Select a shape, text or logo with the <strong>Select</strong> tool (V)
-            to change its colour.
+            <strong>選択</strong>ツール (V) で図形・文字・ロゴを選択すると色を変更できます。
           </p>
           <div id="recolourBody">
             <div class="rc-picked">
               <div class="rc-current" id="rcFillRow">
-                <span class="rc-label">Current fill</span>
+                <span class="rc-label">現在の塗り</span>
                 <span class="swatch" id="rcFillSwatch"></span>
                 <span id="rcFillText"></span>
               </div>
               <div class="rc-current" id="rcStrokeRow">
-                <span class="rc-label">Current stroke</span>
+                <span class="rc-label">現在の線</span>
                 <span class="swatch rc-swatch-stroke" id="rcStrokeSwatch"></span>
                 <span id="rcStrokeText"></span>
               </div>
             </div>
             <p id="rcCount" class="rc-count"></p>
             <div class="rc-new" id="rcNewFill">
-              <label class="rc-new__head"><input type="checkbox" id="rcFillOn" checked /> New fill <span class="swatch" id="rcFillNewSwatch"></span></label>
+              <label class="rc-new__head"><input type="checkbox" id="rcFillOn" checked /> 新しい塗り <span class="swatch" id="rcFillNewSwatch"></span></label>
               <div class="rc-cmyk" data-for="fill"></div>
             </div>
             <div class="rc-new" id="rcNewStroke">
-              <label class="rc-new__head"><input type="checkbox" id="rcStrokeOn" checked /> New stroke <span class="swatch rc-swatch-stroke" id="rcStrokeNewSwatch"></span></label>
+              <label class="rc-new__head"><input type="checkbox" id="rcStrokeOn" checked /> 新しい線 <span class="swatch rc-swatch-stroke" id="rcStrokeNewSwatch"></span></label>
               <div class="rc-cmyk" data-for="stroke"></div>
             </div>
             <div class="fix-row">
-              <button id="rcApplyBtn" class="btn-primary">Apply recolour</button>
-              <button id="rcClearBtn">Clear selection</button>
+              <button id="rcApplyBtn" class="btn-primary">色変更を適用</button>
+              <button id="rcClearBtn">選択解除</button>
             </div>
             <p id="rcResult" class="rc-result"></p>
           </div>
           <p class="hint">
-            Recolours the selected objects on this page in CMYK. To change a
-            colour everywhere it's used, see Global Colour Change.
+            選択したオブジェクトを CMYK で色変更します。同じ色をまとめて置換したい場合は下の「一括色置換」を使用してください。
           </p>
         </div>
 
         <div class="panel" id="selectPanel">
-          <h2>Selected Objects</h2>
+          <h2>選択オブジェクト</h2>
           <p id="selEmpty" class="hint">
-            Turn on the <strong>Select</strong> tool (V) and click a shape,
-            text or image on the page.
+            <strong>選択</strong>ツール (V) をオンにして、ページ上の図形・文字・画像をクリックしてください。
           </p>
           <div id="selBody">
             <p id="selCount" class="rc-count"></p>
             <label class="toggle-row">
               <input type="checkbox" id="selOverprint" />
-              Set to overprint (opaque colours only)
+              オーバープリント（ノセ）に設定（不透明色のみ）
             </label>
             <p id="selOverprintNote" class="hint sel-note"></p>
-            <p class="hint sel-note-colour">To change the colour of everything selected, use the <strong>Recolour</strong> panel above.</p>
+            <p class="hint sel-note-colour">選択オブジェクトの色を変更するには上の<strong>色変更</strong>パネルを使用してください。</p>
             <div class="sel-spot">
-              <span class="sel-spot__label">Convert to spot colour</span>
+              <span class="sel-spot__label">特色（スポットカラー）へ変換</span>
               <div class="sel-spot__row">
-                <span class="swatch" id="selSpotSwatch" title="The selected object's colour, used as the spot colour's CMYK equivalent"></span>
-                <input type="text" id="selSpotName" maxlength="60" placeholder="Spot colour name" title="Name of the spot colour (type to rename it)" />
-                <button id="selSpotBtn" title="Repaint the selection in this spot colour at 100%">Convert</button>
+                <span class="swatch" id="selSpotSwatch" title="選択オブジェクトの色（特色の CMYK 代替色として使用）"></span>
+                <input type="text" id="selSpotName" maxlength="60" placeholder="特色名" title="特色名を入力" />
+                <button id="selSpotBtn" title="選択オブジェクトをこの特色 100% へ変換">変換</button>
               </div>
             </div>
             <div class="fix-row">
-              <button id="selDeleteBtn">Delete</button>
-              <button id="selClearBtn">Clear selection</button>
+              <button id="selDeleteBtn">削除</button>
+              <button id="selClearBtn">選択解除</button>
             </div>
             <p id="selResult" class="rc-result"></p>
           </div>
           <p class="hint">
-            Drag the selection to move it; arrow keys nudge it 0.5 mm
-            (Shift: 5 mm). These edits apply to this page only. A placed
-            graphic, such as a logo placed in InDesign, moves as one piece.
+            ドラッグで移動、矢印キーで 0.5mm（Shift併用で 5mm）微調整できます。この編集は現在のページのみに適用されます。
           </p>
         </div>
 
-        <!-- Edits: the switch on the outline controls all three panels. -->
+        <!-- Edits -->
         <div class="edit-group">
-          <div class="scope-toggle" role="group" aria-label="Apply edits to">
-            <span class="scope-toggle__label">Apply edits to</span>
-            <button id="scopeAll" class="active" type="button" disabled>All pages</button>
-            <button id="scopePage" type="button" disabled>This page</button>
+          <div class="scope-toggle" role="group" aria-label="編集の適用範囲">
+            <span class="scope-toggle__label">適用範囲</span>
+            <button id="scopeAll" class="active" type="button" disabled>全ページ</button>
+            <button id="scopePage" type="button" disabled>このページのみ</button>
           </div>
 
           <div class="panel" id="globalPanel">
-            <h2>Global Colour Change</h2>
+            <h2>一括色置換</h2>
             <p id="gEmpty" class="hint">
-              Select an object with the <strong>Select</strong> tool (V) to
-              change every object that shares its colour.
+              <strong>選択</strong>ツール (V) で基準となるオブジェクトを選択すると、同じ色のオブジェクトを一括置換できます。
             </p>
             <div id="gBody">
               <div class="rc-current">
-                <span class="rc-label">Colour to find</span>
+                <span class="rc-label">検索する色</span>
                 <span class="swatch" id="gSwatch"></span>
                 <span id="gText">–</span>
               </div>
-              <div class="rc-modes" role="radiogroup" aria-label="Match">
-                <label><input type="radio" name="gMode" value="fill" checked /> Everything with the same fill</label>
-                <label><input type="radio" name="gMode" value="stroke" /> Everything with the same stroke</label>
-                <label><input type="radio" name="gMode" value="both" /> Same fill and stroke</label>
+              <div class="rc-modes" role="radiogroup" aria-label="一致条件">
+                <label><input type="radio" name="gMode" value="fill" checked /> 同じ「塗り」のオブジェクトすべて</label>
+                <label><input type="radio" name="gMode" value="stroke" /> 同じ「線」のオブジェクトすべて</label>
+                <label><input type="radio" name="gMode" value="both" /> 「塗り」と「線」の両方が一致</label>
               </div>
               <p id="gCount" class="rc-count"></p>
               <div class="rc-new">
-                <span class="rc-new__head">Replace with <span class="swatch" id="gNewSwatch"></span></span>
+                <span class="rc-new__head">置換後の色 <span class="swatch" id="gNewSwatch"></span></span>
                 <div class="rc-cmyk" data-for="global"></div>
               </div>
               <div class="fix-row">
-                <button id="gApplyBtn" class="btn-primary">Replace colour</button>
+                <button id="gApplyBtn" class="btn-primary">色を一括置換</button>
               </div>
               <p id="gResult" class="rc-result"></p>
             </div>
             <p class="hint">
-              Finds every object whose colour matches the first selected
-              object, on this page or all pages (Apply edits to), and gives
-              them the new CMYK colour. Point at this panel to see the matches
-              outlined in gold.
+              選択した色と一致するすべてのオブジェクト（このページ／全ページ）を指定の CMYK へ一括置換します。このパネルにカーソルを乗せると対象箇所が金色枠で強調されます。
             </p>
           </div>
 
           <div class="panel">
-            <h2>Colour &amp; Fonts</h2>
+            <h2>色・フォント変換</h2>
             <div class="fix-row">
-              <button id="checkRgbBtn" disabled>Check for RGB</button>
-              <button id="convertRgbBtn" disabled>Convert RGB to CMYK</button>
+              <button id="checkRgbBtn" disabled>RGB を検査</button>
+              <button id="convertRgbBtn" disabled>RGB → CMYK 変換</button>
             </div>
             <ul id="rgbResult" class="fix-result"></ul>
             <div class="fix-row">
-              <button id="convertSpotsBtn" disabled>Convert spot colours to CMYK</button>
+              <button id="convertSpotsBtn" disabled>特色 → CMYK 変換</button>
             </div>
             <div class="fix-row">
-              <button id="outlineBtn" disabled>Convert text to outlines</button>
+              <button id="outlineBtn" disabled>文字をアウトライン化</button>
             </div>
-            <div class="fix-row" title="Shrinks the file: images above the chosen resolution are scaled down and saved as maximum-quality JPEG. Text, vectors and colours are untouched. Always the whole document.">
-              <button id="compressBtn" disabled>Compress images</button>
-              <select id="compressPpi" title="Images above this resolution are scaled down to it">
-                <option value="450">to 450 ppi</option>
-                <option value="300" selected>to 300 ppi (print)</option>
-                <option value="200">to 200 ppi</option>
-                <option value="150">to 150 ppi (screen)</option>
+            <div class="fix-row" title="指定解像度を超える画像をダウンサンプルし高品質 JPEG で圧縮します（文字・ベクター・色は維持）。常に全ページ対象。">
+              <button id="compressBtn" disabled>画像を圧縮</button>
+              <select id="compressPpi" title="この解像度を超える画像を縮小します">
+                <option value="450">450 ppi へ</option>
+                <option value="300" selected>300 ppi へ（印刷用）</option>
+                <option value="200">200 ppi へ</option>
+                <option value="150">150 ppi へ（画面用）</option>
               </select>
             </div>
             <p id="compressResult" class="rc-result"></p>
             <p id="textStatus" class="text-status"></p>
             <p class="hint">
-              These rewrite the working copy (use Save PDF as to save it). Images
-              keep full resolution and existing CMYK values, overprint and page
-              boxes are kept. Converting spot colours also converts any RGB,
-              because both go through the same CMYK conversion.
+              編集は一時コピーに対して行われます（保存するには「別名で保存…」を使用）。元の CMYK 値・オーバープリント・ページボックスは維持されます。
             </p>
           </div>
 
           <div class="panel">
-            <h2>Page Boxes</h2>
+            <h2>ページボックス（仕上がり・塗り足し）</h2>
             <div id="pageBoxes"></div>
             <p class="hint">
-              Each side is measured in from the nearest edge of the page, as
-              shown on screen. Edits apply to a working copy; your original
-              file is untouched until you use Save PDF as.
+              各辺は画面上のページ端からの距離で表示されます。元の PDF は「別名で保存…」するまで変更されません。
             </p>
           </div>
         </div>
@@ -471,31 +444,30 @@
     </main>
 
     <div id="dropHint" class="drop-hint hidden" aria-hidden="true">
-      <div class="drop-hint__card">Drop PDF to open it in a new tab<br /><small>or drop onto the Pages panel to insert its pages</small></div>
+      <div class="drop-hint__card">PDF をドロップして新しいタブで開く<br /><small>ページパネルへドロップするとページを挿入します</small></div>
     </div>
 
     <div id="marquee" class="marquee hidden" aria-hidden="true"></div>
     <div id="toolCursor" class="tool-cursor hidden" aria-hidden="true"></div>
     <div id="viewMenu" class="view-menu hidden" role="menu">
-      <button data-act="in" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="M11 8v6" /><path d="M8 11h6" /></svg><span>Zoom in tool</span><kbd>Z</kbd></button>
-      <button data-act="out" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="M8 11h6" /></svg><span>Zoom out tool</span><kbd>Alt</kbd></button>
-      <button data-act="hand" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5" /><path d="M14 10V4a2 2 0 0 0-4 0v6" /><path d="M10 10.5V6a2 2 0 0 0-4 0v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg><span>Hand tool (pan)</span><kbd>H / Space</kbd></button>
+      <button data-act="in" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="M11 8v6" /><path d="M8 11h6" /></svg><span>拡大ツール</span><kbd>Z</kbd></button>
+      <button data-act="out" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="M8 11h6" /></svg><span>縮小ツール</span><kbd>Alt</kbd></button>
+      <button data-act="hand" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5" /><path d="M14 10V4a2 2 0 0 0-4 0v6" /><path d="M10 10.5V6a2 2 0 0 0-4 0v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg><span>手のひらツール（移動）</span><kbd>H / Space</kbd></button>
       <hr />
-      <button data-act="fit" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg><span>Fit page</span><kbd>Ctrl 0</kbd></button>
-      <button data-act="actual" role="menuitem"><i class="no-icon"></i><span>Actual size</span><kbd>Ctrl 1</kbd></button>
+      <button data-act="fit" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg><span>ページ全体を表示</span><kbd>Ctrl 0</kbd></button>
+      <button data-act="actual" role="menuitem"><i class="no-icon"></i><span>原寸サイズ (100%)</span><kbd>Ctrl 1</kbd></button>
     </div>
 
     <div id="overprintDialog" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="overprintTitle">
       <div class="about op-warning">
         <div class="op-warning__icon" aria-hidden="true">⚠</div>
-        <h1 id="overprintTitle" class="about__title">White overprint warning</h1>
+        <h1 id="overprintTitle" class="about__title">白のオーバープリント警告</h1>
         <p>
-          White is set to overprint here. Overprinted white disappears
-          completely on press, so these objects won't print.
+          白色にオーバープリント（ノセ）が設定されています。白のノセは印刷時に完全に消えて印刷されなくなります。
         </p>
         <ul id="overprintList" class="op-warning__list"></ul>
         <div class="op-warning__actions">
-          <button type="button" id="overprintShow" class="btn-primary">Show with overprint simulated</button>
+          <button type="button" id="overprintShow" class="btn-primary">オーバープリント反映で表示</button>
           <button type="button" id="overprintOk">OK</button>
         </div>
       </div>
@@ -504,11 +476,9 @@
     <div id="fontDialog" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="fontDialogTitle">
       <div class="about op-warning">
         <div class="op-warning__icon" aria-hidden="true">⚠</div>
-        <h1 id="fontDialogTitle" class="about__title">Fonts not embedded</h1>
+        <h1 id="fontDialogTitle" class="about__title">未埋め込みフォントがあります</h1>
         <p>
-          These fonts aren't embedded in the PDF. The printer will substitute
-          other fonts, so the text may look different or reflow. Re-export the
-          PDF with fonts embedded, or convert the text to outlines.
+          以下のフォントが PDF に埋め込まれていません。印刷機側で別フォントに置き換わり、見た目や改行が変わる恐れがあります。フォントを埋め込んで再書き出しするか、文字をアウトライン化してください。
         </p>
         <ul id="fontDialogList" class="op-warning__list"></ul>
         <div class="op-warning__actions">
@@ -519,36 +489,36 @@
 
     <div id="imposeDialog" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="imposeTitle">
       <div class="about impose">
-        <h1 id="imposeTitle" class="about__title">Impose</h1>
-        <p class="beta-warning"><strong>Beta:</strong> imposition is new, so please check the imposed PDF thoroughly (and print a proof) before running the job.</p>
-        <p class="impose__lead">Lay the pages out on press sheets with crop marks. The result opens in a new tab for Save PDF as; this PDF isn't changed.</p>
+        <h1 id="imposeTitle" class="about__title">面付け</h1>
+        <p class="beta-warning"><strong>ベータ機能:</strong> 本印刷の前に必ず面付け後の PDF と校正出力をよく確認してください。</p>
+        <p class="impose__lead">トンボ付きで印刷用紙にページを面付けします。結果は新しいタブで開くため、元の PDF は変更されません。</p>
         <div class="impose__body">
         <div class="impose__grid">
-          <label for="impPreset">Preset</label>
+          <label for="impPreset">プリセット</label>
           <span class="impose__presets">
-            <select id="impPreset" title="Load saved settings"><option value="">No preset</option></select>
-            <button type="button" id="impPresetDelete" disabled title="Delete the chosen preset">Delete</button>
+            <select id="impPreset" title="保存済み設定を読み込む"><option value="">プリセットなし</option></select>
+            <button type="button" id="impPresetDelete" disabled title="選択中のプリセットを削除">削除</button>
           </span>
-          <span id="impPresetNameLabel" class="hidden">Preset name</span>
+          <span id="impPresetNameLabel" class="hidden">プリセット名</span>
           <span id="impPresetNameRow" class="impose__presets hidden">
-            <input type="text" id="impPresetName" placeholder="e.g. Business cards SRA3" maxlength="60" />
-            <button type="button" id="impPresetOk" class="btn-primary">Save</button>
-            <button type="button" id="impPresetCancel">Cancel</button>
+            <input type="text" id="impPresetName" placeholder="例: 名刺 SRA3" maxlength="60" />
+            <button type="button" id="impPresetOk" class="btn-primary">保存</button>
+            <button type="button" id="impPresetCancel">キャンセル</button>
           </span>
-          <label for="impMode">Layout</label>
+          <label for="impMode">面付け方式</label>
           <select id="impMode">
-            <option value="repeat">Step and repeat: each page fills its own sheet (front and back line up)</option>
-            <option value="nup">Unique: every page once, in order across the sheet</option>
-            <option value="cutstack">Unique, cut and stack: variable data stays in order once cut</option>
-            <option value="booklet">Booklet: saddle-stitched, pages in printer spreads (blank pages added to make a multiple of 4)</option>
+            <option value="repeat">ステップ＆リピート（同一ページをシートいっぱいに並べる）</option>
+            <option value="nup">連続面付け（各ページを順番に配置）</option>
+            <option value="cutstack">カット＆スタック（断裁後にバリアブル順序を維持）</option>
+            <option value="booklet">中綴じ冊子（見開き面付け・4の倍数へ白紙自動追加）</option>
           </select>
-          <label id="impSidesLabel" for="impSides">Sides</label>
-          <select id="impSides" title="Double sided: the PDF's pages are fronts and backs (1 and 2, 3 and 4…), and each back lines up with its front once the sheet is turned. Single sided: every page is a front">
-            <option value="double" selected>Double sided: pages are front and back pairs</option>
-            <option value="single">Single sided: fronts only</option>
-            <option value="workturn">Work and turn: fronts and backs side by side, same plate both sides, turned left to right</option>
+          <label id="impSidesLabel" for="impSides">印刷面</label>
+          <select id="impSides" title="両面: 1-2, 3-4 を表裏ペアとして配置。片面: すべて表面として配置。">
+            <option value="double" selected>両面（表裏ペア）</option>
+            <option value="single">片面（表のみ）</option>
+            <option value="workturn">ドン天・左右返し（表裏を同一版に並べて反転）</option>
           </select>
-          <label for="impSheet">Sheet</label>
+          <label for="impSheet">用紙サイズ</label>
           <span class="impose__sheet">
             <select id="impSheet">
               <option value="450x640">SRA2 · 450 × 640 mm</option>
@@ -557,64 +527,64 @@
               <option value="330x488">330 × 488 mm</option>
               <option value="297x420">A3 · 297 × 420 mm</option>
               <option value="210x297">A4 · 210 × 297 mm</option>
-              <option value="304.8x457.2">12 × 18 in</option>
-              <option value="330.2x482.6">13 × 19 in</option>
-              <option value="custom">Custom…</option>
+              <option value="304.8x457.2">12 × 18 インチ</option>
+              <option value="330.2x482.6">13 × 19 インチ</option>
+              <option value="custom">カスタム…</option>
             </select>
-            <span class="impose__orient" role="group" aria-label="Sheet orientation">
-              <button type="button" class="orient-btn" data-orient="portrait" title="Portrait sheet"><span class="orient-icon"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M7 1v4h4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></span></button>
-              <button type="button" class="orient-btn" data-orient="landscape" title="Landscape sheet"><span class="orient-icon landscape"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M7 1v4h4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></span></button>
-              <button type="button" class="orient-btn orient-auto" data-orient="auto" title="Whichever way round fits more">Auto</button>
+            <span class="impose__orient" role="group" aria-label="用紙の向き">
+              <button type="button" class="orient-btn" data-orient="portrait" title="縦向き"><span class="orient-icon"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M7 1v4h4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></span></button>
+              <button type="button" class="orient-btn" data-orient="landscape" title="横向き"><span class="orient-icon landscape"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M7 1v4h4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></span></button>
+              <button type="button" class="orient-btn orient-auto" data-orient="auto" title="多く収まる向きを自動選択">自動</button>
             </span>
             <select id="impOrient" class="hidden">
-              <option value="auto" selected>Auto</option>
-              <option value="portrait">Portrait</option>
-              <option value="landscape">Landscape</option>
+              <option value="auto" selected>自動</option>
+              <option value="portrait">縦</option>
+              <option value="landscape">横</option>
             </select>
           </span>
-          <span id="impCustomLabel" class="hidden">Custom size</span>
+          <span id="impCustomLabel" class="hidden">カスタムサイズ</span>
           <span id="impCustom" class="impose__pair hidden"><input type="number" id="impW" min="50" max="2000" step="1" value="320" /> × <input type="number" id="impH" min="50" max="2000" step="1" value="450" /> <span class="unit">mm</span></span>
-          <label for="impBleed">Bleed</label>
+          <label for="impBleed">塗り足し</label>
           <span class="impose__pair"><input type="number" id="impBleed" min="0" max="20" step="0.5" value="3" /> <span class="unit">mm</span></span>
-          <label for="impGutterShort" title="The gap between items going across the sheet's short edge (the 320 mm side of SRA3)">Short edge gap</label>
+          <label for="impGutterShort" title="用紙の短辺方向のドブ（間隔）">短辺ドブ</label>
           <span class="impose__pair"><input type="number" id="impGutterShort" min="0" max="50" step="0.5" value="6" /> <span class="unit">mm</span></span>
-          <label for="impGutterLong" title="The gap between items going along the sheet's long edge (the 450 mm side of SRA3)">Long edge gap</label>
+          <label for="impGutterLong" title="用紙の長辺方向のドブ（間隔）">長辺ドブ</label>
           <span class="impose__pair"><input type="number" id="impGutterLong" min="0" max="50" step="0.5" value="6" /> <span class="unit">mm</span></span>
-          <label for="impMargin">Sheet margin</label>
+          <label for="impMargin">用紙余白</label>
           <span class="impose__pair"><input type="number" id="impMargin" min="0" max="50" step="0.5" value="5" /> <span class="unit">mm</span></span>
-          <label id="impCreepLabel" for="impCreep" title="Folded sheets nest, so the inner pages stick out at the fore-edge. The innermost sheet's pages move this far in towards the spine, the outside sheet's not at all, the ones between in proportion">Creep</label>
-          <span id="impCreepRow" class="impose__pair"><input type="number" id="impCreep" min="0" max="20" step="0.05" value="0" /> <span class="unit">mm</span>, innermost sheet</span>
-          <label for="impCols" title="Set how many items go across and down. Leave a box empty for as many as fit">Columns × rows</label>
-          <span class="impose__pair"><input type="number" id="impCols" min="1" max="99" step="1" placeholder="Auto" /> × <input type="number" id="impRows" min="1" max="99" step="1" placeholder="Auto" /></span>
+          <label id="impCreepLabel" for="impCreep" title="中綴じの紙厚による小口の飛び出しを補正（最内ページをノド側へ寄せる量）">クリープ補正</label>
+          <span id="impCreepRow" class="impose__pair"><input type="number" id="impCreep" min="0" max="20" step="0.05" value="0" /> <span class="unit">mm</span>（最内折り）</span>
+          <label for="impCols" title="横×縦の面付け数。空欄で自動最大配置">列 × 行</label>
+          <span class="impose__pair"><input type="number" id="impCols" min="1" max="99" step="1" placeholder="自動" /> × <input type="number" id="impRows" min="1" max="99" step="1" placeholder="自動" /></span>
           <span></span>
-          <label class="impose__check"><input type="checkbox" id="impRotate" checked /> Turn items to fit more</label>
+          <label class="impose__check"><input type="checkbox" id="impRotate" checked /> 多く入るよう自動で回転</label>
           <span></span>
-          <label class="impose__check"><input type="checkbox" id="impMarks" checked /> Crop marks</label>
+          <label class="impose__check"><input type="checkbox" id="impMarks" checked /> トンボを付ける</label>
         </div>
         <div class="impose__preview">
           <div class="shift-grid">
-            <label class="shift-field shift-top" title="Image shift: move the whole layout up ">↑ <input type="number" id="impShiftTop" min="0" max="100" step="0.5" value="0" /> <span class="unit">mm</span></label>
-            <label class="shift-field shift-left" title="Image shift: move the whole layout left ">← <input type="number" id="impShiftLeft" min="0" max="100" step="0.5" value="0" /> <span class="unit">mm</span></label>
-            <div class="sheet-pair"><figure><svg id="impPreview" xmlns="http://www.w3.org/2000/svg"></svg><figcaption>Front</figcaption></figure><figure id="impBackFigure"><svg id="impPreviewBack" xmlns="http://www.w3.org/2000/svg"></svg><figcaption>Back</figcaption></figure></div>
-            <label class="shift-field shift-right" title="Image shift: move the whole layout right ">→ <input type="number" id="impShiftRight" min="0" max="100" step="0.5" value="0" /> <span class="unit">mm</span></label>
-            <label class="shift-field shift-bottom" title="Image shift: move the whole layout down ">↓ <input type="number" id="impShiftBottom" min="0" max="100" step="0.5" value="0" /> <span class="unit">mm</span></label>
+            <label class="shift-field shift-top" title="全体を上へシフト">↑ <input type="number" id="impShiftTop" min="0" max="100" step="0.5" value="0" /> <span class="unit">mm</span></label>
+            <label class="shift-field shift-left" title="全体を左へシフト">← <input type="number" id="impShiftLeft" min="0" max="100" step="0.5" value="0" /> <span class="unit">mm</span></label>
+            <div class="sheet-pair"><figure><svg id="impPreview" xmlns="http://www.w3.org/2000/svg"></svg><figcaption>表</figcaption></figure><figure id="impBackFigure"><svg id="impPreviewBack" xmlns="http://www.w3.org/2000/svg"></svg><figcaption>裏</figcaption></figure></div>
+            <label class="shift-field shift-right" title="全体を右へシフト">→ <input type="number" id="impShiftRight" min="0" max="100" step="0.5" value="0" /> <span class="unit">mm</span></label>
+            <label class="shift-field shift-bottom" title="全体を下へシフト">↓ <input type="number" id="impShiftBottom" min="0" max="100" step="0.5" value="0" /> <span class="unit">mm</span></label>
           </div>
-          <div id="impMirrorBox" class="impose__mirror" title="Sheets go in front and back pairs (1 and 2, 3 and 4…). The image shift on a front is mirrored on its back so they line up once the sheet is turned.">
-            <label class="sheetwise-only"><input type="checkbox" id="impMirrorX" checked /> Mirror left/right on backs</label>
-            <label class="sheetwise-only"><input type="checkbox" id="impMirrorY" checked /> Mirror up/down on backs</label>
-            <label title="When items are turned to fit (e.g. on a landscape sheet), turn the back artwork 180° so it reads the right way up. Upright items are left alone."><input type="checkbox" id="impRotateBacks" checked /> Rotate back artwork 180° when items are turned</label>
+          <div id="impMirrorBox" class="impose__mirror" title="表のシフト量を裏側で反転して表裏見当を合わせます">
+            <label class="sheetwise-only"><input type="checkbox" id="impMirrorX" checked /> 裏面で左右シフトを反転</label>
+            <label class="sheetwise-only"><input type="checkbox" id="impMirrorY" checked /> 裏面で上下シフトを反転</label>
+            <label title="面付け時に90°回転した場合、裏面の天地が合うよう180°回転します"><input type="checkbox" id="impRotateBacks" checked /> 回転配置時に裏面を 180° 回転</label>
           </div>
           <div class="impose__nav">
-            <button type="button" id="impPrev" title="Previous sheet" aria-label="Previous sheet">‹</button>
+            <button type="button" id="impPrev" title="前のシート" aria-label="前のシート">‹</button>
             <span id="impPreviewLabel" class="impose__preview-label"></span>
-            <button type="button" id="impNext" title="Next sheet" aria-label="Next sheet">›</button>
+            <button type="button" id="impNext" title="次のシート" aria-label="次のシート">›</button>
           </div>
         </div>
         </div>
         <p id="impSummary" class="impose__summary"></p>
         <div class="op-warning__actions">
-          <button type="button" id="impCancel">Cancel</button>
-          <button type="button" id="impGo" class="btn-primary">Impose</button>
+          <button type="button" id="impCancel">キャンセル</button>
+          <button type="button" id="impGo" class="btn-primary">面付けを実行</button>
         </div>
       </div>
     </div>
@@ -622,57 +592,44 @@
     <div id="closeDialog" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="closeDialogTitle">
       <div class="about op-warning">
         <div class="op-warning__icon" aria-hidden="true">⚠</div>
-        <h1 id="closeDialogTitle" class="about__title">Save before closing?</h1>
+        <h1 id="closeDialogTitle" class="about__title">閉じる前に保存しますか？</h1>
         <p>
-          <strong id="closeDialogFile"></strong> has changes that haven't been
-          saved. If you close it now they'll be lost; your original PDF is
-          untouched either way.
+          <strong id="closeDialogFile"></strong> には未保存の編集があります。保存せずに閉じると変更は破棄されます（元の PDF ファイルは変更されません）。
         </p>
         <div class="op-warning__actions">
-          <button type="button" id="closeExport" class="btn-primary">Save PDF as…</button>
-          <button type="button" id="closeDiscard">Close without saving</button>
-          <button type="button" id="closeCancel">Cancel</button>
+          <button type="button" id="closeExport" class="btn-primary">別名で保存…</button>
+          <button type="button" id="closeDiscard">保存せず閉じる</button>
+          <button type="button" id="closeCancel">キャンセル</button>
         </div>
       </div>
     </div>
 
     <div id="aboutDialog" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
       <div class="about">
-        <button type="button" id="aboutClose" class="about__close" title="Close">×</button>
-        <a href="#" data-url="https://mangoprint.co.uk" title="Visit Mangoprint.co.uk"><img class="about__logo" src="assets/logo.svg" alt="Mangoprint logo" /></a>
+        <button type="button" id="aboutClose" class="about__close" title="閉じる">×</button>
+        <a href="#" data-url="https://mangoprint.co.uk" title="Mangoprint.co.uk を開く"><img class="about__logo" src="assets/logo.svg" alt="Mangoprint logo" /></a>
         <h1 id="aboutTitle" class="about__title">
           <span class="titlebar__title-mango">Mango</span><span class="titlebar__title-print">print</span> Prepress PDF
         </h1>
-        <p class="about__version">Version 1.3.1</p>
+        <p class="about__version">Version 1.3.1（日本語化ビルド）</p>
         <p class="about__lead">
-          A free tool for checking print-ready PDFs: overprint, separations,
-          ink values, trim and bleed, RGB and spot colours.
+          印刷用 PDF のオーバープリント・分版・インキ網%・仕上がり/塗り足し・RGB/特色をチェックできる無料の製版ツールです。
         </p>
         <div class="about__maker">
-          <a href="#" data-url="https://mangoprint.co.uk/collections/coloured-edge-business-cards" title="See coloured edge business cards at Mangoprint.co.uk">
-            <img class="about__photo" src="assets/coloured-edge-cards.jpg" width="500" height="300" alt="Stacks of black business cards with bright green painted edges, printed by Mangoprint" />
+          <a href="#" data-url="https://mangoprint.co.uk/collections/coloured-edge-business-cards" title="Mangoprint.co.uk">
+            <img class="about__photo" src="assets/coloured-edge-cards.jpg" width="500" height="300" alt="Mangoprint" />
           </a>
           <p>
-            Made by Chris from
-            <a href="#" class="site-link" data-url="https://mangoprint.co.uk">Mangoprint.co.uk</a>,
-            home of the
-            <a href="#" class="site-link" data-url="https://mangoprint.co.uk/collections/coloured-edge-business-cards">coloured edge business cards</a>.
+            開発: Chris Cork（<a href="#" class="site-link" data-url="https://mangoprint.co.uk">Mangoprint.co.uk</a>）
           </p>
         </div>
-        <p>
-          Mangoprint Prepress PDF is free to use.
-        </p>
-        <p>
-          Many coffees were and continue to be consumed whilst developing this app.
-          <a href="#" class="site-link" data-url="https://buymeacoffee.com/chriscorkphotography">Buy Chris a coffee</a> 😊
-        </p>
-        <h2 class="about__heading">Built with</h2>
+        <h2 class="about__heading">使用コンポーネント</h2>
         <ul class="about__credits">
-          <li><strong>Ghostscript</strong> by Artifex Software (AGPL-3.0): overprint preview, separations, ink readings and colour/font conversions</li>
-          <li><strong>PDF.js</strong> by Mozilla (Apache-2.0): sharp vector page display and text selection</li>
-          <li><strong>Tauri</strong> (MIT / Apache-2.0): the desktop app framework</li>
-          <li><strong>lopdf</strong> (MIT): reading and editing page boxes and rotation</li>
-          <li><strong>Poppins</strong> typeface (SIL Open Font License)</li>
+          <li><strong>Ghostscript</strong> (Artifex Software, AGPL-3.0): オーバープリント・分版・インキ値・色/フォント変換</li>
+          <li><strong>PDF.js</strong> (Mozilla, Apache-2.0): 高精細ベクター表示・テキスト選択</li>
+          <li><strong>Tauri</strong> (MIT / Apache-2.0): デスクトップアプリ基盤</li>
+          <li><strong>lopdf</strong> (MIT): ページボックス・回転の読み書き</li>
+          <li><strong>Poppins</strong> (SIL Open Font License)</li>
         </ul>
         <p class="about__small">
           Mangoprint Prepress PDF is free and open-source software, licensed AGPL-3.0.
@@ -683,14 +640,14 @@
     <!-- Shown when a newer release is on GitHub. -->
     <div id="updateToast" class="update-toast hidden" role="status">
       <span id="updateText" class="update-toast__text"></span>
-      <a id="updateGet" class="update-toast__get" href="#" title="Open the download page on GitHub">Download</a>
-      <button type="button" id="updateClose" class="update-toast__close" title="Not now">×</button>
+      <a id="updateGet" class="update-toast__get" href="#" title="GitHub のダウンロードページを開く">ダウンロード</a>
+      <button type="button" id="updateClose" class="update-toast__close" title="後で">×</button>
     </div>
 
     <footer class="app-footer">
-      <span class="oss-note">Mangoprint Prepress PDF is free and open-source software, licensed AGPL-3.0. Developed and maintained by Chris Cork from <a id="siteLink" class="site-link" href="#" title="Visit Mangoprint.co.uk">Mangoprint.co.uk</a>.</span>
-      <span class="footer-links"><a id="coffeeLink" class="coffee-link" href="#" title="Buy Chris a coffee">
-        Feed Chris' coffee addiction
+      <span class="oss-note">Mangoprint Prepress PDF（AGPL-3.0 / 日本語化ビルド）— Developed by Chris Cork (<a id="siteLink" class="site-link" href="#" title="Mangoprint.co.uk を開く">Mangoprint.co.uk</a>).</span>
+      <span class="footer-links"><a id="coffeeLink" class="coffee-link" href="#" title="開発者を支援">
+        開発者を支援
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffcc33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" x2="9.01" y1="9" y2="9" /><line x1="15" x2="15.01" y1="9" y2="9" /></svg>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffcc33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2" /><path d="M14 2v2" /><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /><path d="M6 2v2" /></svg>
       </a></span>

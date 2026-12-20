@@ -337,7 +337,7 @@ async function exportPdf() {
 function updatePageControls() {
   clearInks(); // readings belong to the previous page/file
   hideInkLimit(); // so is the ink limit highlight, until it's worked out again
-  els.pageLabel.textContent = state.path ? `Page ${state.page} / ${state.pageCount}` : "–";
+  els.pageLabel.textContent = state.path ? `ページ ${state.page} / ${state.pageCount}` : "–";
   els.prevPage.disabled = !state.path || state.page <= 1;
   els.nextPage.disabled = !state.path || state.page >= state.pageCount;
   for (const id of ["scopeAll", "scopePage"]) document.getElementById(id).disabled = !state.path;
@@ -1190,11 +1190,11 @@ function setBoxError(key, message) {
 
 // --- box geometry as seen on screen ---
 // Boxes are shown as distances in from each edge of the page (MediaBox)
-// as it's displayed, i.e. after /Rotate — so "Top" is always the edge at
+// as it's displayed, i.e. after /Rotate — so "上" is always the edge at
 // the top of the preview. The PDF stores unrotated corner coordinates.
 
 const INSET_SIDES = ["top", "bottom", "left", "right"];
-const INSET_LABELS = { top: "Top", bottom: "Bottom", left: "Left", right: "Right" };
+const INSET_LABELS = { top: "上", bottom: "下", left: "左", right: "右" };
 
 // Displayed page size in points.
 function displayedMediaPt() {
@@ -1390,7 +1390,7 @@ function renderPageBoxesPanel() {
     const actions = document.createElement("div");
     actions.className = "box-row-actions";
     const applyBtn = document.createElement("button");
-    applyBtn.textContent = "Apply";
+    applyBtn.textContent = "適用";
     applyBtn.title = "Uses the Apply edits to setting (all pages or this page)";
     applyBtn.addEventListener("click", () => applyBox(def, inputs, editAllPages()));
     actions.appendChild(applyBtn);
@@ -1644,7 +1644,7 @@ let intentCurrent = "none";
 function fillIntentOptions(profiles) {
   const current = profiles.find((p) => p.output_intent);
   intentCurrent = current ? current.id : "none";
-  const opts = [["none", "None"]];
+  const opts = [["none", "なし"]];
   for (const p of profiles.filter((x) => x.colour_space === "CMYK")) {
     opts.push([p.id, p.output_intent && p.condition && p.condition !== "Custom" ? p.condition : p.name]);
   }
@@ -1692,7 +1692,7 @@ intentApplyBtn.addEventListener("click", async () => {
       `Changing the output intent from ${label(intentCurrent)} to ${label(v)} converts the colours.\n\n` +
         "CMYK values are recalculated so the colours look the same on the new press, and RGB becomes CMYK for it. 100% black text stays pure black. Spot colours are kept.\n\n" +
         "Ctrl+Z undoes it.",
-      { title: "Convert colours?", kind: "warning", okLabel: "Convert", cancelLabel: "Cancel" },
+      { title: "Convert colours?", kind: "warning", okLabel: "Convert", cancelLabel: "キャンセル" },
     );
     if (!ok) {
       intentSelect.value = intentCurrent;
@@ -1811,7 +1811,7 @@ async function checkOverprintOnOpen() {
     const li = document.createElement("li");
     const page = document.createElement("span");
     page.className = "op-warning__page";
-    page.textContent = `Page ${h.page}`;
+    page.textContent = `ページ ${h.page}`;
     const colour = document.createElement("span");
     colour.className = "op-warning__colour";
     colour.textContent = h.colour;
@@ -1880,7 +1880,7 @@ async function updateSpotButton() {
     console.error(err);
     btn.disabled = false;
     btn.title = "";
-    btn.textContent = "Convert spot colours to CMYK";
+    btn.textContent = "特色 → CMYK 変換";
   }
 }
 
@@ -1903,7 +1903,7 @@ function showRgbResult(pages) {
     if (p.vector) parts.push(`${p.vector} vector`);
     if (p.images) parts.push(`${p.images} image${p.images > 1 ? "s" : ""}`);
     if (p.shadings) parts.push(`${p.shadings} gradient${p.shadings > 1 ? "s" : ""}`);
-    li("warn", `Page ${p.page}: RGB ${parts.join(", ")}`);
+    li("warn", `ページ ${p.page}: RGB ${parts.join(", ")}`);
   }
   document.getElementById("convertRgbBtn").disabled = false;
 }
@@ -2503,7 +2503,7 @@ async function loadFonts({ warn = false } = {}) {
       const li = document.createElement("li");
       const page = document.createElement("span");
       page.className = "op-warning__page";
-      page.textContent = f.pages.length === 1 ? `Page ${f.pages[0]}` : `Pages ${pageRanges(f.pages)}`;
+      page.textContent = f.pages.length === 1 ? `ページ ${f.pages[0]}` : `Pages ${pageRanges(f.pages)}`;
       const name = document.createElement("span");
       name.className = "op-warning__colour";
       name.textContent = f.name;
@@ -2897,8 +2897,8 @@ document.getElementById("insertPagesBtn").addEventListener("click", (ev) => {
   if (!state.path) return;
   ev.stopPropagation();
   const [first, last] = insertRange();
-  document.getElementById("insertAboveBtn").textContent = first === last ? `Insert above page ${first}` : `Insert above pages ${first}–${last}`;
-  document.getElementById("insertBelowBtn").textContent = first === last ? `Insert below page ${last}` : `Insert below pages ${first}–${last}`;
+  document.getElementById("insertAboveBtn").textContent = first === last ? `ページ ${first}` : `Insert above pages ${first}–${last}`;
+  document.getElementById("insertBelowBtn").textContent = first === last ? `ページ ${last}` : `Insert below pages ${first}–${last}`;
   insertMenu.classList.toggle("hidden");
 });
 
@@ -3553,11 +3553,11 @@ window.addEventListener("keydown", (ev) => {
     setSelectTool(!state.selectTool);
   } else if (key === "m") {
     setMergeTool(!state.mergeTool);
-  } else if (ev.key === "Delete" || ev.key === "Backspace") {
+  } else if (ev.key === "削除" || ev.key === "Backspace") {
     // Objects first; with nothing selected, Delete in the Pages panel
     // deletes the page.
     if (state.selectTool && sel.items.length) deleteSelection();
-    else if (state.pagesFocused && ev.key === "Delete") deleteCurrentPage();
+    else if (state.pagesFocused && ev.key === "削除") deleteCurrentPage();
     else return;
   } else if (state.selectTool && sel.items.length && !sel.busy && ev.key.startsWith("Arrow")) {
     // Nudge 0.5 mm (Shift: 5 mm); quick presses add up into one move.
@@ -3905,7 +3905,7 @@ function renderMergePanel() {
   const run = mergeEl("mergeRunBtn");
   run.disabled = !merge.fields.some((x) => x.rect) || !rows.length;
   renderMergeText();
-  run.textContent = rows.length ? `Create ${rows.length} page${rows.length === 1 ? "" : "s"}` : "Create pages";
+  run.textContent = rows.length ? `Create ${rows.length} page${rows.length === 1 ? "" : "s"}` : "ページ生成";
 }
 
 // The first row's text shown in each box, in roughly the chosen font,
@@ -5667,7 +5667,7 @@ impEl("impGo").addEventListener("click", async () => {
   const source = state.sourcePath || state.path;
   const name = `${baseName(source).replace(/\.pdf$/i, "")}_imposed.pdf`;
   showImpose(false);
-  setProgress(30, "Imposing…");
+  setProgress(30, "面付け処理中…");
   let res;
   try {
     res = await invoke("impose_pdf", { path: state.path, name, spec: imposeSpec() });

@@ -112,7 +112,7 @@ body {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: "Poppins", system-ui, sans-serif;
+  font-family: "Poppins", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
   font-size: 13px;
   height: 100vh;
   display: flex;
